@@ -1,0 +1,19 @@
+rtmp: true
+hls: true
+webrtc: true
+api: true
+
+authInternalUsers:
+  - user: any
+    permissions:
+      - action: publish
+      - action: read
+      - action: api
+
+webrtcAdditionalHosts:
+  - localhost
+  - 127.0.0.1
+
+paths:
+  all:
+    source: publisher

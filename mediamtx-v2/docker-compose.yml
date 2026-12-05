@@ -1,0 +1,58 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.15.2
+    container_name: mediamtx
+    restart: unless-stopped
+
+    ports:
+      # RTMP
+      - "1935:1935/tcp"
+
+      # RTSP
+      - "8554:8554/tcp"
+
+      # HLS
+      - "8888:8888/tcp"
+
+      # WebRTC
+      - "8889:8889/tcp"
+
+      # WebRTC ICE / UDP
+      - "8189:8189/udp"
+
+      # MediaMTX API
+      - "9997:9997"
+
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+
+    networks:
+      - streaming
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+
+    dns: 
+      - 1.1.1.1
+      - 8.8.8.8
+
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+    networks:
+      - streaming
+
+networks:
+  streaming:
+
+volumes:
+  caddy_data:
+  caddy_config:

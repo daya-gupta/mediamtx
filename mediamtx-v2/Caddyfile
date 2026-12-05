@@ -1,0 +1,3 @@
+daya-gupta.duckdns.org {
+    reverse_proxy mediamtx:8889
+}
